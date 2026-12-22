@@ -1,0 +1,112 @@
+# WiiKart host settings. Key names are pygame names ("w", "space", "left shift").
+
+[link]
+port = "auto"       # or e.g. "COM11"
+baud = 921600
+rate_hz = 200
+
+[calibration]
+eeprom = "../firmware/ref/eeprom.bin"
+
+[steering]
+max_angle_deg = 45.0
+ramp_ms = 120.0     # center to full lock
+return_ms = 60.0    # full lock back to center
+half_factor = 0.5   # press the other steering key during a turn to steer this much
+# While drifting, the other steering key steers this share of a full turn the drift's way.
+# -0.5 = half a turn against the drift (soft drift), 0 = straight, 0.5 = half a turn into the drift.
+drift_other_key = -0.35
+gravity_sign = -1   # flip live with F1 (confirmed on the real Wii)
+steer_sign = -1     # flip live with F2 (confirmed on the real Wii)
+noise_lsb = 1
+
+# A trick is a shake: the remote is thrown back and forth along one axis.
+[trick]
+axis = "x"          # x = up/down for a sideways remote; cycle live with F3
+magnitude_g = 3.0
+half_cycle_ms = 40.0
+half_cycles = 4
+
+[log]
+enabled = true
+dir = "logs"
+
+# Autopilot: plays a timeline made by tools/extract_timeline.py. Key names are pygame names.
+[autopilot]
+timeline = "timelines/rainbow_road.json"    # try playback safely first: --timeline timelines/test_weave.json
+start = "f9"
+cancel = "f10"
+mark_lap = "/"          # crossing the lap line now (resyncs the clock to the next lap line)
+
+# While it drives, hold a steering key (A/D or J/L) to nudge the kart the right way.
+# The nudge is saved and replayed at the same spot on the next lap.
+nudge_max = 0.35        # steering added at full nudge (1.0 is full lock)
+nudge_ramp_ms = 150     # holding a key: 0 to full nudge
+nudge_return_ms = 80    # letting go: back to 0
+nudge_half = 0.5        # share of the nudge when the other steering key is pressed mid-nudge (gentle)
+nudge_lead_s = 0.3      # saved this much earlier than you made it (you react after it drifts)
+
+# Camera AI, active only when started with --ai.
+[camera]
+source = 1          # webcam number of the phone's webcam app
+width = 1280
+height = 720
+fps = 30
+
+[ml]
+track = "luigi_circuit"     # a slug from tracks.toml; override with --track
+mode = "vs_150cc"
+character = "Mario"              # fill in your one combo, so recordings stay labeled
+kart = "Mach Bike"
+python = ".venv-ml/Scripts/python.exe"
+model = "models/driver.pt"
+calibration = "calibration.json"
+p3_calibration = "calibration_p3.json"  # used with --p3: 4-player split-screen, the AI is player 3
+data = "data"
+calibrate_key = "f4"
+record_key = "f6"
+ai_key = "f7"               # F10 (autopilot cancel) also stops the AI
+max_frame_age_ms = 200
+item_period_s = 6.0
+drift_min_hold_s = 1.67      # RL drivers only: remove for the older copy-the-user models
+model_reverse = true         # RL drivers only: let the model back off walls itself when the picture is still
+stuck_model = "models/slow.pt"   # camera slow-kart detector (tools/train_slow.py) replaces picture motion for stuck checks
+stuck_slow_threshold = 0.95  # mean over stuck_slow_window_s (1 s); 0.9 gave ~1 false reverse per race on open road
+recovery_max = 4             # back-ups allowed within 20 s before the AI gives up (default 2; pinned spots need retries)
+
+# Item use for the camera AI. "timer" taps every item_period_s. "smart" follows wiikart/ml/items.py
+# and needs models/hud.pt (tools/label_hud.py, then tools/train_hud.py).
+[items]
+mode = "smart"
+hud_model = "models/hud.pt"
+clear_threshold = 0.98      # road counts as clear above this; tune with tools/eval_items.py --tune
+mushroom_gap_s = 3.0        # least time between red mushrooms (golden mushrooms spam freely)
+hop_after_s = 1.0           # no mushroom of any kind for this long after a hop (drift button press) begins
+hop_before_prob = 0.3       # ...or while the model thinks a hop is about to start (drift probability)
+mid_turn_s = 0.4           # a turn must last this long before a mushroom is allowed
+max_hold_s = 20.0           # how long a banana or green shell is kept before throwing it back
+# POW dodge: when a POW sign shows above the kart, wait, then press Q (trick) 5 times a second.
+pow_wait_s = 1.0            # from first sight of the POW to the first press
+pow_min_spam_s = 0.6        # keep pressing at least this long, even if the sign is gone
+pow_max_spam_s = 2.0        # otherwise press until the sign is gone, but never longer than this
+
+[keys]
+accelerate = ["w"]
+brake = ["s"]
+steer_left = ["a", "j"]
+steer_right = ["d", "l"]
+drift = ["space"]
+item = ["e"]
+hold_item = ["r"]       # tap to hold the item behind you; tap again or press E to release
+item_back = ["x"]       # throw backward; also releases a held item when you let go
+trick = ["q"]
+pause = ["p"]
+minus = ["o"]
+home = ["escape"]
+a = ["g"]
+confirm = ["return"]
+back = ["backspace"]
+menu_up = ["up"]
+menu_down = ["down"]
+menu_left = ["left"]
+menu_right = ["right"]

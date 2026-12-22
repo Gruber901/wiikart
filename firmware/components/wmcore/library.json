@@ -1,0 +1,9 @@
+{
+  "name": "wmcore",
+  "version": "0.1.0",
+  "description": "Wii Remote protocol core (used by the native test env)",
+  "build": {
+    "srcDir": "src",
+    "includeDir": "include"
+  }
+}

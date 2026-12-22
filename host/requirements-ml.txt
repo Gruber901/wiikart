@@ -1,0 +1,7 @@
+# ML worker and training tools. Install into host/.venv-ml (Python 3.14):
+#   .venv-ml\Scripts\python -m pip install -r requirements-ml.txt
+--extra-index-url https://download.pytorch.org/whl/cu132
+torch==2.15.0+cu132
+numpy>=2.3
+opencv-python-headless>=4.10
+pytest>=8

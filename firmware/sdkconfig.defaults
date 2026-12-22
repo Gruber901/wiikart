@@ -1,0 +1,24 @@
+# Based on BTstack v1.8.3 port/esp32/sdkconfig.defaults
+
+# Bluetooth: controller only, BTstack is the host stack (no Bluedroid)
+CONFIG_BT_ENABLED=y
+CONFIG_BT_BLUEDROID_ENABLED=n
+CONFIG_BT_CONTROLLER_ONLY=y
+
+# Dual mode controller. BTstack's component only compiles src/classic when
+# CONFIG_BTDM_CTRL_MODE_BTDM is set, so BR/EDR-only mode is not usable as-is.
+CONFIG_BTDM_CTRL_MODE_BTDM=y
+CONFIG_BTDM_CTRL_MODE_BR_EDR_ONLY=n
+CONFIG_BTDM_CTRL_BR_EDR_SCO_DATA_PATH_HCI=y
+
+# Keep the radio awake so inquiry/page scans and report timing stay reliable.
+CONFIG_BTDM_CTRL_MODEM_SLEEP=n
+
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# 1 ms tick so btstack_run_loop timers are useful (100 Hz report timing)
+CONFIG_FREERTOS_HZ=1000
+
+# 4 MB WROOM-32, single large app partition (BTstack is big)
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y

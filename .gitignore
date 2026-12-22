@@ -1,0 +1,32 @@
+# Build output
+firmware/.pio/
+firmware/sdkconfig.esp32dev
+firmware/sdkconfig.esp32dev.old
+firmware/managed_components/
+firmware/dependencies.lock
+__pycache__/
+*.pyc
+.pytest_cache/
+host/.venv/
+host/.venv-ml/
+
+# Recordings, models and simulator files (models are in the GitHub Release)
+host/data/
+host/models/
+host/hud_labels/
+host/logs/
+host/sim/
+host/calibration*.json
+host/timelines/*.png
+
+# Captures and addresses of real devices
+firmware/ref/*.btsnoop
+firmware/ref/address.txt
+MAC address.txt
+
+# Local settings and notes
+.vscode/
+.claude/settings.local.json
+model_test_notes.txt
+WiiKart Project Report.pdf
+PUBLISHING_PLAN.md

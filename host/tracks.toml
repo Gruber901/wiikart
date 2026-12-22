@@ -1,0 +1,26 @@
+# Tracks the AI knows. The id is stored in each model, so never reorder or reuse ids.
+# Adding a cup is mostly adding rows here, then recording and training.
+
+[[track]]
+id = 0
+slug = "luigi_circuit"
+name = "Luigi Circuit"
+cup = "mushroom"
+
+[[track]]
+id = 1
+slug = "moo_moo_meadows"
+name = "Moo Moo Meadows"
+cup = "mushroom"
+
+[[track]]
+id = 2
+slug = "mushroom_gorge"
+name = "Mushroom Gorge"
+cup = "mushroom"
+
+[[track]]
+id = 3
+slug = "toads_factory"
+name = "Toad's Factory"
+cup = "mushroom"

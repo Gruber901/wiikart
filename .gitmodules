@@ -1,0 +1,3 @@
+[submodule "firmware/third_party/btstack"]
+	path = firmware/third_party/btstack
+	url = https://github.com/bluekitchen/btstack.git
