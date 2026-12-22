@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">How WiiKart plays</title>
+<desc id="d">A loop of four steps. 1: the TV shows the race. 2: a phone films the TV. 3: the PC decides what to do. 4: a small ESP32 board sends the button presses to the Wii, and the loop repeats.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f6feb"/></marker></defs>
+<rect width="880" height="420" rx="14" fill="#f6f8fa"/>
+<rect x="40" y="40" width="310" height="120" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<circle cx="70" cy="72" r="15" fill="#1f6feb"/><text x="70" y="78" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">1</text>
+<text x="58" y="116" font-size="20" font-weight="600" fill="#1f2328">The TV shows the race</text>
+<text x="58" y="141" font-size="16" fill="#59636e">Mario Kart runs on a normal Wii</text>
+<rect x="530" y="40" width="310" height="120" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<circle cx="560" cy="72" r="15" fill="#1f6feb"/><text x="560" y="78" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">2</text>
+<text x="548" y="116" font-size="20" font-weight="600" fill="#1f2328">A phone films the TV</text>
+<text x="548" y="141" font-size="16" fill="#59636e">It works as the AI's eyes</text>
+<rect x="530" y="260" width="310" height="120" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<circle cx="560" cy="292" r="15" fill="#1f6feb"/><text x="560" y="298" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">3</text>
+<text x="548" y="336" font-size="20" font-weight="600" fill="#1f2328">The PC decides what to do</text>
+<text x="548" y="361" font-size="16" fill="#59636e">An AI picks the steering and buttons</text>
+<rect x="40" y="260" width="310" height="120" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<circle cx="70" cy="292" r="15" fill="#1f6feb"/><text x="70" y="298" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">4</text>
+<text x="58" y="336" font-size="20" font-weight="600" fill="#1f2328">An ESP32 board presses them</text>
+<text x="58" y="361" font-size="16" fill="#59636e">The Wii thinks it's a Wii Remote</text>
+<path d="M360 100H520" stroke="#1f6feb" stroke-width="3" fill="none" marker-end="url(#a)"/><path d="M685 170V250" stroke="#1f6feb" stroke-width="3" fill="none" marker-end="url(#a)"/><path d="M520 320H360" stroke="#1f6feb" stroke-width="3" fill="none" marker-end="url(#a)"/><path d="M195 250V170" stroke="#1f6feb" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<g font-size="16" fill="#1f2328"><text x="440" y="86" text-anchor="middle">picture</text><text x="701" y="215">video</text><text x="440" y="306" text-anchor="middle">USB cable</text><text x="211" y="215">Bluetooth</text></g>
+</svg>

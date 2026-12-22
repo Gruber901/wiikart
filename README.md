@@ -1,7 +1,5 @@
 # WiiKart
 
-[![Tests](https://github.com/Gruber901/wiikart/actions/workflows/ci.yml/badge.svg)](https://github.com/Gruber901/wiikart/actions/workflows/ci.yml)
-
 An AI that plays Mario Kart Wii on a real, unmodified Wii. It watches the TV through a phone camera and drives
 through a cheap ESP32 board that the Wii believes is a Wii Remote.
 
@@ -9,14 +7,7 @@ On Luigi Circuit it finished 5 of 5 races against computer opponents with no hum
 
 <!-- Demo clip goes here: TV, phone and ESP32 in one shot. -->
 
-```mermaid
-flowchart LR
-    TV[Wii on the TV] -->|picture| Phone[Phone camera]
-    Phone -->|video| PC[PC: neural network]
-    PC -->|USB: buttons and tilt| ESP[ESP32]
-    ESP -->|Bluetooth, as a Wii Remote| Wii[Wii]
-    Wii --> TV
-```
+![How it plays, in a loop: the TV shows the race, a phone films it, the PC picks the steering and buttons, and a small ESP32 board sends them to the Wii.](docs/how-it-works.svg)
 
 ## How it works
 
